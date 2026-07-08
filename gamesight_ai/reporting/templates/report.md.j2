@@ -1,0 +1,125 @@
+# {{ game_name }} - 游戏舆情分析报告
+
+> 生成时间：{{ generated_at }}
+> 分析数据量：{{ total_comments }} 条评论
+> 数据来源：{{ sources }}
+{% if llm_used %}
+> 分析引擎：AI (LLM) 深度分析
+{% else %}
+> 分析引擎：NLP 自动分析（未使用 LLM）
+{% if llm_error %}
+> 原因：{{ llm_error }}
+{% endif %}
+{% endif %}
+
+---
+
+## 一、数据概览
+
+| 指标 | 数值 |
+|------|------|
+| 总评论数 | {{ total_comments }} |
+| 正面评论 | {{ sentiment.positive }} ({{ sentiment.positive_pct }}%) |
+| 负面评论 | {{ sentiment.negative }} ({{ sentiment.negative_pct }}%) |
+| 中性评论 | {{ sentiment.neutral }} ({{ sentiment.neutral_pct }}%) |
+| 数据来源 | {{ sources }} |
+
+---
+
+## 二、情感分析
+
+### 2.1 情感分布
+
+![情感分布饼图]({{ chart_dir }}/sentiment_pie.png)
+
+整体来看，玩家对《{{ game_name }}》的正面评价占比 **{{ sentiment.positive_pct }}%**，负面评价占比 **{{ sentiment.negative_pct }}%**。
+
+### 2.2 舆情趋势
+
+![舆情趋势图]({{ chart_dir }}/trend_line.png)
+
+---
+
+## 三、关键词分析
+
+### 3.1 关键词云
+
+![关键词云]({{ chart_dir }}/wordcloud.png)
+
+### 3.2 TOP 30 关键词
+
+| 排名 | 关键词 | 权重 |
+|------|--------|------|
+{% for kw, score in keywords[:30] %}
+| {{ loop.index }} | {{ kw }} | {{ score }} |
+{% endfor %}
+
+---
+
+## 四、话题分布
+
+### 4.1 话题热度
+
+![话题热度]({{ chart_dir }}/topic_bar.png)
+
+{% if topic_labels %}
+玩家讨论主要集中在以下话题：
+
+{% for tid, label in topic_labels.items() %}
+- **话题 {{ tid + 1 }}**：{{ label }}
+{% endfor %}
+{% endif %}
+
+---
+
+## 五、AI 深度洞察
+
+### 5.1 版本亮点
+
+{{ insights.highlights }}
+
+### 5.2 玩家痛点
+
+{{ insights.pain_points }}
+
+### 5.3 付费意愿分析
+
+{{ insights.spending_intent }}
+
+### 5.4 舆情风险预警
+
+{{ insights.risk_alerts }}
+
+### 5.5 下版本优化建议
+
+{{ insights.optimization_suggestions }}
+
+---
+
+## 六、附录
+
+### 分析方法论
+
+本报告采用以下技术栈进行数据分析：
+
+- **数据采集**：多源爬虫引擎（TapTap / Bilibili / NGA）
+- **文本清洗**：表情符号去除、繁体转简体、广告过滤
+- **情感分析**：SnowNLP + 游戏领域词典调整
+- **关键词提取**：jieba 分词 + TF-IDF / TextRank
+- **主题聚类**：gensim LDA 模型
+{% if llm_used %}
+- **深度洞察**：大语言模型（LLM）生成
+{% else %}
+- **深度洞察**：NLP 模板化生成
+{% endif %}
+
+### 局限性声明
+
+1. 情感分析模型基于通用中文语料训练，对游戏领域黑话的识别可能存在偏差
+2. 数据采集受限于平台反爬机制，可能存在样本偏差
+3. 如使用 LLM，AI 生成的洞察仅供参考，不构成商业决策的唯一依据
+4. 报告中不包含用户个人隐私信息
+
+---
+
+*本报告由 GameSight AI 自动生成*

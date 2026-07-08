@@ -1,0 +1,40 @@
+# {{ game_a }} vs {{ game_b }} - 竞品舆情对比报告
+
+> 生成时间：{{ generated_at }}
+> 分析引擎：{% if llm_used %}AI (LLM) 深度分析{% else %}NLP 自动分析{% endif %}
+
+---
+
+## 一、情感分布对比
+
+| 指标 | 《{{ game_a }}》 | 《{{ game_b }}》 |
+|------|-----------------|-----------------|
+| 正面评论 | {{ a_sentiment.positive_pct }}% | {{ b_sentiment.positive_pct }}% |
+| 负面评论 | {{ a_sentiment.negative_pct }}% | {{ b_sentiment.negative_pct }}% |
+| 中性评论 | {{ a_sentiment.neutral_pct }}% | {{ b_sentiment.neutral_pct }}% |
+
+---
+
+## 二、关键词对比
+
+### 《{{ game_a }}》
+{% for kw, score in a_keywords[:15] %}
+- {{ kw }} ({{ score }})
+{% endfor %}
+
+### 《{{ game_b }}》
+{% for kw, score in b_keywords[:15] %}
+- {{ kw }} ({{ score }})
+{% endfor %}
+
+---
+
+## 三、深度对比分析
+
+{{ analysis }}
+
+---
+
+## 四、附录
+
+*本报告由 GameSight AI 自动生成*
